@@ -52,14 +52,8 @@ const canonical = new URL(Astro.url.pathname, "https://www.cacogroup.com/");
   </body>
 </html>
 <style is:global>
-  .header .quote-button:disabled { border: 0; opacity: 1; cursor: default; }
+  .header .quote-button:disabled { border: 0; opacity: 1; cursor: default; font-family: inherit; font-size: 15px; line-height: 1.7; }
   .header .quote-button:disabled:hover { background: var(--primary); transform: none; }
   .header .quote-button:disabled::after { display: none; }
   main [id], section[id] { scroll-margin-top: 145px; }
-  @media (max-width: 760px) {
-    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-    .page-hero { padding-block: 72px; }
-    .page-hero h1 { font-size: clamp(36px, 8vw, 58px); }
-    .stats .container { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  }
 </style>
