@@ -1,0 +1,115 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { siteConfig } from "../config/site";
+---
+
+<MainLayout title="Contact CACO Steel | Request a Steel Quote"
+  description="Contact CACO Steel in Antalya, Türkiye for international steel enquiries, product sourcing, quotations and worldwide export support.">
+
+<section class="page-hero">
+    <div class="container">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Our team is ready to answer your enquiries and prepare quotations
+            for your steel requirements.
+        </p>
+
+    </div>
+</section>
+
+<section class="contact-page">
+
+    <div class="container">
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+
+                <h2>Contact Information</h2>
+
+                <div class="contact-item">
+                    <h3>📍 Location</h3>
+                    <address>{siteConfig.office.displayAddress}</address>
+                    <a
+                        class="map-text-link"
+                        href={siteConfig.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps ↗
+                    </a>
+                    <p class="appointment-note">Business meetings are available by prior appointment only.</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>✉ Email</h3>
+                    <p>
+                        <a href="mailto:info@cacosteel.com">
+                            info@cacosteel.com
+                        </a>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>🌍 Markets</h3>
+                    <p>Worldwide Steel Export</p>
+                </div>
+
+            </div>
+
+            <form class="contact-form">
+
+                <input type="text" placeholder="Name">
+
+                <input type="email" placeholder="Email">
+
+                <input type="text" placeholder="Company">
+
+                <textarea rows="6" placeholder="Your Message"></textarea>
+
+                <button class="btn-primary">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="location-section" aria-labelledby="office-location-title">
+    <div class="container">
+        <div class="location-heading">
+            <div>
+                <span class="section-tag">OUR LOCATION</span>
+                <h2 id="office-location-title">Antalya Office</h2>
+                <p>{siteConfig.office.displayAddress}</p>
+            </div>
+
+            <a
+                class="btn-primary"
+                href={siteConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Get Directions
+            </a>
+        </div>
+
+        <div class="map-frame">
+            <iframe
+                title="CACO Steel Antalya office location on Google Maps"
+                src={siteConfig.googleMapsEmbedUrl}
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+            ></iframe>
+        </div>
+    </div>
+</section>
+
+</MainLayout>
