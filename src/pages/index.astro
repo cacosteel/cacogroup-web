@@ -1,32 +1,126 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import Hero from "../components/Hero.astro";
-import WhyChoose from "../components/WhyChoose.astro";
-import FeaturedProducts from "../components/FeaturedProducts.astro";
-import Services from "../components/Services.astro";
-import Industries from "../components/Industries.astro";
-import WhyTurkey from "../components/WhyTurkey.astro";
-import CallToAction from "../components/CallToAction.astro";
-import Stats from "../components/Stats.astro";
+const services = [
+  { id: "research", name: "Premium Market Research", intro: "Find the buyers, suppliers or distributors in Turkey that match your criteria.", details: "We start with relevant government and chamber records, cross-check company information and call the people responsible. Your custom report records each source, what the company confirmed and whether it is open to an introduction." },
+  { id: "agency", name: "Agency Service", intro: "Work with a local team during business hours in Turkey.", details: "We represent your business in supplier meetings and factory visits, obtain quotations, place approved orders and follow production, loading and shipment documents." },
+  { id: "verification", name: "Company Verification", intro: "Check a specific Turkish company before you work together.", details: "We review available official records, company documents and authorized representatives, and contact the company directly where possible. The report distinguishes confirmed facts from items that still need verification." },
+  { id: "trade", name: "One Time Trade", intro: "Get quotations in Turkey for a specific product or service.", details: "Send us your requirements. We find relevant companies and collect quotations for this request. You manage the purchase." },
+  { id: "logistics", name: "Logistics & Shipment Coordination", intro: "Get local support for a shipment you arranged with your supplier.", details: "For EXW or FOB shipments, we coordinate pickup, inland transport, freight quotes, booking, customs brokers and shipping document checks according to your agreed scope." },
+];
+const email = "info@cacosteel.com";
 ---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CacoGroup | Your Team on the Ground in Turkey</title>
+    <meta name="description" content="Market research, company verification, local representation, quotations and shipment coordination in Turkey for international companies." />
+    <link rel="canonical" href="https://www.cacogroup.com/" />
+  </head>
+  <body>
+    <header class="shell header">
+      <a class="wordmark" href="/" aria-label="CacoGroup home">CACO<span>GROUP</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how-we-work">How We Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="shell hero" aria-labelledby="main-heading">
+        <div>
+          <h1 id="main-heading">Your Team on the Ground in Turkey.</h1>
+          <p>We help international companies research the Turkish market, verify local businesses, obtain quotations, and coordinate purchasing and shipments in Turkey.</p>
+          <div class="actions">
+            <a class="primary" href="#contact">Tell Us What You Need</a>
+            <a class="secondary" href="#services">Explore Our Services</a>
+          </div>
+        </div>
+        <img src="/images/home/transport03.jpeg" alt="Freight transport and shipment operations" fetchpriority="high" />
+      </section>
+      <section class="service-band" id="services">
+        <div class="shell">
+          <h2>Our Services</h2>
+          <div class="services">
+            {services.map((service) => (
+              <article id={service.id}>
+                <h3>{service.name}</h3>
+                <p class="intro">{service.intro}</p>
+                <p>{service.details}</p>
+                <a href={`mailto:${email}?subject=${encodeURIComponent(`CacoGroup enquiry: ${service.name}`)}`}>Enquire about this service <span aria-hidden="true">↗</span></a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="shell work" id="how-we-work">
+        <h2>How We Work</h2>
+        <ol>
+          <li><strong>Tell us what you need</strong><p>Share your criteria, target market or shipment details.</p></li>
+          <li><strong>Agree on the scope</strong><p>We confirm what we will handle and what you will receive.</p></li>
+          <li><strong>Get local support</strong><p>Receive your report, quotations or updates on the work in Turkey.</p></li>
+        </ol>
+      </section>
+      <section class="contact" id="contact">
+        <div class="shell">
+          <h2>Tell Us What You Need</h2>
+          <p>Tell us what you’re looking for or what you need handled in Turkey.</p>
+          <a class="primary" href={`mailto:${email}?subject=CacoGroup%20enquiry`}>Email CacoGroup</a>
+        </div>
+      </section>
+    </main>
+    <footer class="shell footer">
+      <a class="wordmark" href="/">CACO<span>GROUP</span></a>
+      <a href="#services">Our Services</a>
+    </footer>
+  </body>
+</html>
 
-<MainLayout title="Turkish Steel Export & International Steel Supply | CACO Steel"
-  description="CACO Steel supplies certified Turkish steel products with reliable sourcing, export documentation and international logistics for customers worldwide.">
-
-    <Hero />
-
-    <Stats />
-    
-    <WhyChoose />
-
-    <FeaturedProducts />
-
-    <Services />
-
-    <Industries />
-
-    <WhyTurkey />
-
-    <CallToAction />
-
-</MainLayout>
+<style is:global>
+  :root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #132334; background: #faf7f2; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid #bc623d; outline-offset: 4px; }
+  .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+  .header, .footer { min-height: 78px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  nav { display: flex; flex-wrap: wrap; gap: clamp(14px, 3vw, 36px); }
+  nav a, .wordmark { text-decoration: none; }
+  .wordmark { font-weight: 800; letter-spacing: .1em; }
+  .wordmark span { color: #9d4b2c; margin-left: .17em; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 70px); padding-block: clamp(30px, 6vw, 90px); }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { font-size: clamp(2.6rem, 5.9vw, 5.2rem); line-height: 1.02; letter-spacing: -.06em; margin-bottom: 24px; }
+  h2 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.05em; line-height: 1.1; }
+  h3 { font-size: 1.35rem; line-height: 1.2; }
+  p { line-height: 1.6; }
+  .hero p { max-width: 49ch; font-size: 1.1rem; color: #465463; }
+  .hero img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .primary, .secondary { display: inline-block; padding: 12px 18px; border-radius: 6px; text-decoration: none; font-weight: 650; }
+  .primary { background: #9d4b2c; color: white; border: 1px solid #9d4b2c; }
+  .secondary { border: 1px solid #8c9297; }
+  .service-band { background: #eee8df; }
+  .service-band, .work, .contact { padding-block: clamp(45px, 7vw, 90px); }
+  .services { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  article { grid-column: span 2; background: #fffdfa; border: 1px solid #d7cec3; padding: clamp(20px, 3vw, 36px); border-radius: 12px; display: flex; flex-direction: column; }
+  article:nth-child(-n+2) { grid-column: span 3; background: #142638; color: #fffdfa; border-color: #142638; }
+  article .intro { font-weight: 650; }
+  article a { margin-top: auto; text-underline-offset: 4px; }
+  .work ol { padding-left: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .work li { padding-left: 6px; }
+  .work p { margin-bottom: 0; }
+  .contact { background: #142638; color: #fffdfa; }
+  .contact h2 { margin-bottom: 14px; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    article { grid-column: span 3; }
+    .work ol { grid-template-columns: 1fr; gap: 18px; }
+  }
+  @media (max-width: 480px) {
+    .header { padding-block: 16px; gap: 10px; }
+    article, article:nth-child(-n+2) { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
