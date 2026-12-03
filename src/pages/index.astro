@@ -16,16 +16,27 @@ const email = "info@cacogroup.com";
     <title>CacoGroup | Your Team on the Ground in Turkey</title>
     <meta name="description" content="Market research, company verification, local representation, quotations and shipment coordination in Turkey for international companies." />
     <link rel="canonical" href="https://www.cacogroup.com/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <header class="site-header">
-      <div class="shell header">
-      <a class="header-logo" href="/" aria-label="CacoGroup home"><img src="/images/logo.png" alt="" width="64" height="64" /></a>
-      <nav aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="#how-we-work">How We Work</a>
-        <a class="nav-contact" href="#contact">Tell Us What You Need</a>
-      </nav>
+      <div class="header-container">
+        <a href="/" class="logo" aria-label="CacoGroup home">
+          <img src="/images/logo.png" alt="" width="64" height="64" />
+          <span class="logo-text">
+            <span class="company-name">CACO</span>
+            <span class="company-tagline">Turkey Market Research</span>
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="#services">Services</a>
+          <a href="#how-we-work">How We Work</a>
+          <a href="#contact">Contact</a>
+          <button class="quote-button" type="button" disabled>PRICING</button>
+        </nav>
       </div>
     </header>
     <main>
@@ -106,17 +117,203 @@ const email = "info@cacogroup.com";
   a { color: inherit; }
   a:focus-visible { outline: 3px solid #bc623d; outline-offset: 4px; }
   .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
-  .header, .footer { min-height: 78px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-  .site-header { background: #fff; border-bottom: 1px solid #e6e8eb; }
-  .site-header .header { width: min(92%, 1200px); min-height: 96px; }
-  .header-logo { display: inline-flex; align-items: center; }
-  .header-logo img { display: block; width: 64px; height: 64px; object-fit: contain; }
-  nav { display: flex; flex-wrap: wrap; gap: clamp(14px, 3vw, 36px); }
-  nav a, .wordmark { text-decoration: none; }
-  nav { align-items: center; }
-  .nav-contact { color: #873d24; font-weight: 700; }
-  nav a:hover, article a:hover { text-decoration: underline; }
-  .wordmark { font-weight: 800; letter-spacing: .1em; }
+  .footer { min-height: 78px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  article a:hover { text-decoration: underline; }
+  .site-header {
+    --primary: #F58220;
+    --primary-hover: #D96F14;
+    --dark-gray: #333333;
+    --text-light: #666666;
+    --border: #E6E8EB;
+    font-family: "Inter", sans-serif;
+    line-height: 1.7;
+  }
+  .site-header .header-container { width: min(92%, 1200px); margin: auto; }
+  .site-header .logo img { height: auto; }
+  .site-header .quote-button { font: 600 15px/1.7 "Inter", sans-serif; border: 0; white-space: nowrap; }
+  .site-header .quote-button:disabled { opacity: 1; cursor: default; }
+  .site-header .quote-button:disabled:hover { background: var(--primary); transform: none; box-shadow: 0 8px 20px rgba(11,58,99,.15); }
+  #services, #how-we-work, #contact { scroll-margin-top: 150px; }
+  .site-header{
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:rgba(255,255,255,.96);
+
+    backdrop-filter:blur(10px);
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.site-header .header-container{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    min-height:96px;
+
+}
+
+.site-header .logo{
+
+    display:flex;
+    align-items:center;
+    gap:16px;
+
+    text-decoration:none;
+
+}
+
+.site-header .logo img{
+
+    width:64px;
+
+}
+
+.site-header .logo-text{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.site-header .company-name{
+
+    font-family:"Montserrat",sans-serif;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:var(--dark-gray);
+
+    line-height:1;
+
+}
+
+.site-header .company-tagline{
+
+    font-size:13px;
+
+    color:var(--text-light);
+
+    letter-spacing:.5px;
+
+    margin-top:4px;
+
+}
+.site-header nav{
+    display:flex;
+    align-items:center;
+    gap:36px;
+}
+
+.site-header nav a{
+    position:relative;
+    text-decoration:none;
+    color:var(--dark-gray);
+    font-weight:500;
+    font-size:15px;
+    transition:.3s ease;
+}
+
+.site-header nav a:hover{
+    color:var(--primary);
+}
+
+.site-header nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:2px;
+    background:var(--primary);
+    transition:.3s;
+}
+
+.site-header nav a:hover::after{
+    width:100%;
+}
+
+.site-header .quote-button{
+    background:var(--primary);
+    color:white !important;
+    padding:15px 30px;
+    border-radius:30px;
+    font-weight:600;
+    box-shadow:0 8px 20px rgba(11,58,99,.15);
+    transition:all .3s ease;
+}
+
+.site-header .quote-button:hover{
+    background:var(--primary-hover);
+    transform:translateY(-2px);
+    box-shadow:0 12px 24px rgba(11,58,99,.25);
+}
+
+.site-header .quote-button::after{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    .site-header .header-container{
+        flex-wrap:wrap;
+        gap:14px;
+        min-height:auto;
+        padding:16px 0 12px;
+    }
+
+    .site-header nav{
+        width:100%;
+        max-width:100%;
+        justify-content:flex-start;
+        gap:22px;
+        overflow-x:auto;
+        padding:2px 0 8px;
+        scrollbar-width:none;
+    }
+
+    .site-header nav::-webkit-scrollbar{
+        display:none;
+    }
+
+    .site-header nav a{
+        flex:0 0 auto;
+        white-space:nowrap;
+    }
+
+    .site-header .quote-button{
+        padding:10px 18px;
+    }
+
+}
+
+@media(max-width:560px){
+
+    .site-header .logo{
+        gap:12px;
+    }
+
+    .site-header .logo img{
+        width:48px;
+    }
+
+    .site-header .company-name{
+        font-size:24px;
+    }
+
+    .site-header .company-tagline{
+        font-size:11px;
+    }
+
+}
+  .wordmark { text-decoration: none; font-weight: 800; letter-spacing: .1em; }
   .wordmark span { color: #9d4b2c; margin-left: .17em; }
   .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 70px); padding-block: clamp(30px, 6vw, 90px); }
   h1, h2, h3, p { margin-top: 0; }
@@ -154,8 +351,6 @@ const email = "info@cacogroup.com";
     .work ol { grid-template-columns: 1fr; gap: 18px; }
   }
   @media (max-width: 480px) {
-    .site-header .header { min-height: auto; padding-block: 14px; gap: 10px; }
-    .header-logo img { width: 48px; height: 48px; }
     article, article:nth-child(-n+2) { grid-column: 1 / -1; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
