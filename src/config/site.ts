@@ -4,7 +4,7 @@ const officeCoordinates = "36.893134,30.666729";
 export const siteConfig = {
   name: "CACO Steel",
   alternateName: "CACO",
-  email: "info@cacosteel.com",
+  email: "info@cacogroup.com",
   logoPath: "/images/logo.png",
   socialImagePath: "/images/caco-steel-social.jpg",
   office: {
