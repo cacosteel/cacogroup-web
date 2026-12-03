@@ -23,7 +23,7 @@ const email = "info@cacosteel.com";
       <nav aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#how-we-work">How We Work</a>
-        <a href="#contact">Contact</a>
+        <a class="nav-contact" href="#contact">Tell Us What You Need</a>
       </nav>
     </header>
     <main>
@@ -47,6 +47,26 @@ const email = "info@cacosteel.com";
                 <h3>{service.name}</h3>
                 <p class="intro">{service.intro}</p>
                 <p>{service.details}</p>
+                {service.id === "research" && (
+                  <div class="service-sample">
+                    <h4>Sample research report</h4>
+                    <dl>
+                      <div><dt>Company registration</dt><dd>Checked against trade registry</dd></div>
+                      <div><dt>Product fit</dt><dd>Confirmed by sales team</dd></div>
+                      <div><dt>Next step</dt><dd>Open to an introduction</dd></div>
+                    </dl>
+                  </div>
+                )}
+                {service.id === "agency" && (
+                  <div class="service-sample">
+                    <h4>Sample order update</h4>
+                    <dl>
+                      <div><dt>Purchase order</dt><dd>Confirmed by supplier</dd></div>
+                      <div><dt>Production</dt><dd>In progress</dd></div>
+                      <div><dt>Shipping documents</dt><dd>Drafts under review</dd></div>
+                    </dl>
+                  </div>
+                )}
                 <a href={`mailto:${email}?subject=${encodeURIComponent(`CacoGroup enquiry: ${service.name}`)}`}>Enquire about this service <span aria-hidden="true">↗</span></a>
               </article>
             ))}
@@ -87,6 +107,9 @@ const email = "info@cacosteel.com";
   .header, .footer { min-height: 78px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
   nav { display: flex; flex-wrap: wrap; gap: clamp(14px, 3vw, 36px); }
   nav a, .wordmark { text-decoration: none; }
+  nav { align-items: center; }
+  .nav-contact { color: #873d24; font-weight: 700; }
+  nav a:hover, article a:hover { text-decoration: underline; }
   .wordmark { font-weight: 800; letter-spacing: .1em; }
   .wordmark span { color: #9d4b2c; margin-left: .17em; }
   .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 70px); padding-block: clamp(30px, 6vw, 90px); }
@@ -107,6 +130,12 @@ const email = "info@cacosteel.com";
   article { grid-column: span 2; background: #fffdfa; border: 1px solid #d7cec3; padding: clamp(20px, 3vw, 36px); border-radius: 12px; display: flex; flex-direction: column; }
   article:nth-child(-n+2) { grid-column: span 3; background: #142638; color: #fffdfa; border-color: #142638; }
   article .intro { font-weight: 650; }
+  .service-sample { background: #fffdfa; color: #142638; padding: 16px; border-radius: 8px; margin-block: auto 20px; }
+  .service-sample h4 { margin: 0 0 8px; }
+  .service-sample dl { display: grid; margin: 0; font-size: .9rem; }
+  .service-sample dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-block: 8px; border-top: 1px solid #e8ded3; }
+  .service-sample dt { font-weight: 650; }
+  .service-sample dd { margin: 0; color: #465463; }
   article a { margin-top: auto; text-underline-offset: 4px; }
   .work ol { padding-left: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
   .work li { padding-left: 6px; }
