@@ -7,70 +7,73 @@ const services = [
   { id: "trade", name: "One Time Trade", intro: "Get quotations in Turkey for a specific product or service.", details: "Send us your requirements. We find relevant companies and collect quotations for this request. You manage the purchase." },
   { id: "logistics", name: "Logistics & Shipment Coordination", intro: "Get local support for a shipment you arranged with your supplier.", details: "For EXW or FOB shipments, we coordinate pickup, inland transport, freight quotes, booking, customs brokers and shipping document checks according to your agreed scope." },
 ];
-const email = "info@cacogroup.com";
 ---
 <GroupLayout title="CacoGroup | Your Team on the Ground in Turkey" description="Market research, company verification, local representation, quotations and shipment coordination in Turkey for international companies.">
-    <main>
-      <section class="shell hero" aria-labelledby="main-heading">
-        <div>
-          <h1 id="main-heading">Your Team on the Ground in Turkey.</h1>
-          <p>We help international companies research the Turkish market, verify local businesses, obtain quotations, and coordinate purchasing and shipments in Turkey.</p>
-          <div class="actions">
-
-            <a class="secondary" href="#services">Explore Our Services</a>
+  <main>
+    <section class="hero">
+      <div class="hero-overlay">
+        <div class="container hero-content">
+          <p class="hero-tag">Turkey Market Research</p>
+          <h1>Your Team on the Ground in Turkey.</h1>
+          <p class="hero-text">We help international companies research the Turkish market, verify local businesses, obtain quotations, and coordinate purchasing and shipments in Turkey.</p>
+          <div class="hero-buttons">
+            <a href="/services/" class="btn-primary">Explore Our Services</a>
+            <a href="/contact/" class="btn-secondary">Contact</a>
           </div>
         </div>
-        <img src="/images/home/transport03.jpeg" alt="Freight transport and shipment operations" fetchpriority="high" />
-      </section>
-      <section class="service-band" id="services">
-        <div class="shell">
-          <h2>Our Services</h2>
-          <div class="services">
-            {services.map((service) => (
-              <article id={service.id}>
-                <h3>{service.name}</h3>
-                <p class="intro">{service.intro}</p>
-                <p>{service.details}</p>
-                {service.id === "research" && (
-                  <div class="service-sample">
-                    <h4>Sample research report</h4>
-                    <dl>
-                      <div><dt>Company registration</dt><dd>Checked against trade registry</dd></div>
-                      <div><dt>Product fit</dt><dd>Confirmed by sales team</dd></div>
-                      <div><dt>Next step</dt><dd>Open to an introduction</dd></div>
-                    </dl>
-                  </div>
-                )}
-                {service.id === "agency" && (
-                  <div class="service-sample">
-                    <h4>Sample order update</h4>
-                    <dl>
-                      <div><dt>Purchase order</dt><dd>Confirmed by supplier</dd></div>
-                      <div><dt>Production</dt><dd>In progress</dd></div>
-                      <div><dt>Shipping documents</dt><dd>Drafts under review</dd></div>
-                    </dl>
-                  </div>
-                )}
-                <a href={`mailto:${email}?subject=${encodeURIComponent(`CacoGroup enquiry: ${service.name}`)}`}>Enquire about this service <span aria-hidden="true">↗</span></a>
-              </article>
-            ))}
-          </div>
+      </div>
+    </section>
+    <section class="why-choose">
+      <div class="container">
+        <h2>Why Choose CACO Group</h2>
+        <p class="section-intro">Work with a local team that can research, verify and follow up on your behalf in Turkey.</p>
+        <div class="cards">
+          <div class="card"><h3>Local Presence</h3><p>We contact companies directly and work during business hours in Turkey.</p></div>
+          <div class="card"><h3>Research Based on Your Criteria</h3><p>We use relevant public records and confirm what we can with company representatives.</p></div>
+          <div class="card"><h3>Support for a Single Request</h3><p>Ask for a company check, supplier quotations or help with one shipment.</p></div>
+          <div class="card"><h3>Ongoing Representation</h3><p>We coordinate supplier communication, factory visits and approved orders.</p></div>
         </div>
-      </section>
-      <section class="shell work" id="how-we-work">
-        <h2>How We Work</h2>
-        <ol>
-          <li><strong>Share Your Requirements</strong><p>Share your criteria, target market or shipment details.</p></li>
-          <li><strong>Agree on the scope</strong><p>We confirm what we will handle and what you will receive.</p></li>
-          <li><strong>Get local support</strong><p>Receive your report, quotations or updates on the work in Turkey.</p></li>
-        </ol>
-      </section>
-      <section class="contact" id="contact">
-        <div class="shell">
-          <h2>Contact</h2>
-          <p>Tell us what you’re looking for or what you need handled in Turkey.</p>
-          <a class="primary" href={`mailto:${email}?subject=CacoGroup%20enquiry`}>Email CacoGroup</a>
+      </div>
+    </section>
+    <section class="services" id="services">
+      <div class="container">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+          {services.map((service) => (
+            <article class="service-card">
+              <h3><a href={`/services/#${service.id}`}>{service.name}</a></h3>
+              <p>{service.intro}</p>
+            </article>
+          ))}
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+    <section class="why-turkey" id="how-we-work">
+      <div class="container why-grid">
+        <div class="why-content">
+          <h2>How We Work</h2>
+          <p>Share your requirements. We agree on the scope, then provide your report, quotations or updates on the work in Turkey.</p>
+        </div>
+        <div class="why-benefits">
+          <div class="benefit"><strong>01</strong><span>Share Your Requirements</span></div>
+          <div class="benefit"><strong>02</strong><span>Agree on the Scope</span></div>
+          <div class="benefit"><strong>03</strong><span>Get Local Support</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="cta" id="contact">
+      <div class="container cta-box">
+        <h2>Contact CACO Group</h2>
+        <div class="cta-buttons">
+          <a href="/contact/" class="btn-primary">Contact</a>
+          <a href="mailto:info@cacogroup.com" class="btn-secondary">Email CACO Group</a>
+        </div>
+      </div>
+    </section>
+  </main>
 </GroupLayout>
+<style>
+  .hero { background-image: linear-gradient(rgba(11,31,58,.72), rgba(11,31,58,.72)), url("/images/home/transport03.jpeg"); }
+  .service-card a { color: inherit; }
+  .service-card a:hover { text-decoration: underline; }
+</style>
