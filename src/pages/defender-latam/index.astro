@@ -6,9 +6,9 @@ const series = [
   { id: "dp", name: "DP", type: "Neumático", models: "DP4 · DP8 · DP16", sizes: "6 / 9,5 / 20 L", pressure: "12 bar", agent: "Fire Eraser", detection: "Tubo detector", nozzles: "P1500 A, P1600 F y P1700 R", link: "/dp-series" },
 ];
 const documents = [
-  { title: "Folleto técnico DEFENDER", language: "Español · PDF", link: "/defender-cl/DEFENDER_CocinaSistema_ES.pdf" },
-  { title: "Guía de uso del sistema", language: "Español · Guía de Operaciones", link: "/defender-cl/uso/" },
-  { title: "Mantenimiento periódico", language: "Español · Guía de servicio", link: "/defender-cl/mantenimiento/" },
+  { title: "Folleto técnico DEFENDER", language: "Español · PDF", link: "/defender-latam/DEFENDER_CocinaSistema_ES.pdf" },
+  { title: "Guía de uso del sistema", language: "Español · Guía de Operaciones", link: "/defender-latam/uso/" },
+  { title: "Mantenimiento periódico", language: "Español · Guía de servicio", link: "/defender-latam/mantenimiento/" },
 ];
 ---
 <!doctype html>
@@ -18,7 +18,7 @@ const documents = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <meta name="description" content="Información técnica en español para equipos de Operaciones sobre los sistemas DEFENDER DC, DM y DP." />
-  <title>DEFENDER Chile | CACO Group</title>
+  <title>DEFENDER LATAM | CACO Group</title>
 </head>
 <body>
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -79,14 +79,6 @@ const documents = [
           <li><strong>Descarga del agente</strong><p>El agente químico húmedo pasa del cilindro a la línea de descarga y se distribuye por las boquillas instaladas en las zonas protegidas.</p></li>
           <li><strong>Integración con la cocina</strong><p>Según la serie y la configuración, el sistema admite accesorios para señalización, corte de gas o control de equipos eléctricos.</p></li>
         </ol>
-        <h3 class="video-title">Videos de instalación</h3>
-        <p>Ejemplos de montaje con subtítulos en español. Videos pendientes de incorporación.</p>
-        <ul class="resources">
-          <li>Montaje del detector térmico de la serie DC</li>
-          <li>Montaje de la válvula de corte de gas</li>
-          <li>Montaje del mecanismo de accionamiento</li>
-          <li>Montaje de la estación de accionamiento manual remoto</li>
-        </ul>
         <a class="button" href={manufacturer + "/test-videos"}>Ver pruebas del fabricante ↗</a>
       </div>
     </section>
@@ -141,7 +133,6 @@ const documents = [
   .steps { padding-left: 1.5rem; gap: 1rem 2rem; margin-bottom: 1.5rem; }
   .steps li::marker { color: var(--red); font-weight: 750; }
   .steps p { margin: .35rem 0; }
-  .video-title { margin-top: 2rem; }
   .resources { padding: 0; list-style: none; }
   .resources li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-block: .9rem; border-top: 1px solid var(--line); }
   .resources span { color: #4c5f69; }
