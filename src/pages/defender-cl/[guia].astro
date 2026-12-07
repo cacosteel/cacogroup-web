@@ -1,0 +1,74 @@
+---
+export function getStaticPaths() {
+  return [
+    {
+      params: { guia: "uso" },
+      props: {
+        title: "Guía de uso del sistema",
+        source: "https://www.defender.com.tr/kitchen-fire-suppression-system-use",
+        intro: "Orientación para el equipo de Operaciones. Aplica el plan de emergencia de tu instalación y consulta el manual de la serie instalada.",
+        sections: [
+          { title: "Durante un incendio", text: "El sistema dispone de accionamiento automático. Ante un incendio, el fabricante indica usar el accionamiento manual sin esperar la activación automática. Aleja al personal del área de cocción y avisa al responsable de cocina y a Bomberos según el plan de emergencia." },
+          { title: "Después de una descarga", text: "Mantén la cocina fuera de servicio. Coordina la eliminación de alimentos contaminados, la limpieza según la hoja de datos de seguridad del agente y la revisión de higiene antes de reabrir. Solicita al servicio técnico autorizado la recarga y la puesta en servicio. Registra el incidente y conserva las grabaciones disponibles para la capacitación." },
+          { title: "Revisión diaria", text: "Comprueba la ubicación de los equipos y la orientación de las boquillas. Informa cambios antes de usar la cocina. Mantén las boquillas y tuberías despejadas. Al cierre, comprueba el corte de gas y electricidad y verifica que no queden alimentos ni aceite en los equipos." },
+          { title: "Revisión semanal", text: "Revisa visualmente el sello y el pasador del accionamiento manual, el manómetro y el estado de las tuberías, boquillas, detectores y cilindros. Reporta anomalías al servicio autorizado y verifica la limpieza de la campana, los filtros y el drenaje de grasa." },
+        ],
+      },
+    },
+    {
+      params: { guia: "mantenimiento" },
+      props: {
+        title: "Mantenimiento periódico",
+        source: "https://www.defender.com.tr/hood-extinguishing-system-periodic-maintenance/",
+        intro: "El fabricante indica una revisión semestral por personal de servicio autorizado. Las tareas y frecuencias específicas se verifican en el manual del modelo instalado.",
+        sections: [
+          { title: "Configuración y detección", text: "Mantén la disposición de los equipos de cocción prevista en el diseño. Coordina cualquier cambio con el servicio autorizado. En mecanismos con cable, el técnico revisa detectores, poleas, cable, soportes y conexiones." },
+          { title: "Accionamiento y señales", text: "El servicio revisa la estación manual, su sello, el mecanismo de disparo y la válvula de activación. Cuando corresponda, comprueba el cartucho de CO₂, el microinterruptor y las funciones de corte o señalización instaladas." },
+          { title: "Cilindro y línea de descarga", text: "El servicio verifica presión, corrosión, etiquetas, conexiones y estado de las boquillas. También confirma los ensayos aplicables al cilindro y la limpieza de la línea después de una descarga, según el manual correspondiente." },
+          { title: "Capacitación y registro", text: "Coordina con el servicio autorizado el repaso del accionamiento automático y manual, los controles periódicos y las precauciones de uso. Deja registro de la capacitación y de las personas que participaron." },
+        ],
+      },
+    },
+  ];
+}
+
+const { title, intro, sections, source } = Astro.props;
+---
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>{title} | DEFENDER Chile · CACO Group</title>
+</head>
+<body>
+  <header><nav aria-label="Navegación"><a href="/defender-cl/#documentacion">← Documentación DEFENDER</a></nav></header>
+  <main>
+    <h1>{title}</h1>
+    <p class="intro">{intro}</p>
+    {sections.map((section) => (
+      <section>
+        <h2>{section.title}</h2>
+        <p>{section.text}</p>
+      </section>
+    ))}
+    <p class="source"><a href={source}>Consultar el contenido original del fabricante ↗</a></p>
+  </main>
+</body>
+</html>
+<style is:global>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #18222a; font: 1rem/1.65 system-ui, sans-serif; }
+  header { background: #13242d; }
+  nav, main { width: min(46rem, 100% - 2.5rem); margin-inline: auto; }
+  nav { padding-block: 1rem; }
+  main { padding-block: clamp(2.5rem, 7vw, 5rem); }
+  h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.08; letter-spacing: -.04em; margin: 0; }
+  h2 { line-height: 1.2; margin: 1.8rem 0 .4rem; }
+  p { margin: 0; }
+  .intro { margin-top: 1rem; font-size: 1.15rem; }
+  .source { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #d6dddf; }
+  a { color: #8a2020; text-underline-offset: .2em; }
+  nav a { color: white; }
+</style>

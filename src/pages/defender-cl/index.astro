@@ -6,9 +6,9 @@ const series = [
   { id: "dp", name: "DP", type: "Neumático", models: "DP4 · DP8 · DP16", sizes: "6 / 9,5 / 20 L", pressure: "12 bar", agent: "Fire Eraser", detection: "Tubo detector", nozzles: "P1500 A, P1600 F y P1700 R", link: "/dp-series" },
 ];
 const documents = [
-  { title: "Folleto técnico DEFENDER", language: "Inglés · PDF", link: "/Defender_Brochure.pdf" },
-  { title: "Guía de uso del sistema", language: "Inglés · Fabricante", link: "/kitchen-fire-suppression-system-use" },
-  { title: "Mantenimiento periódico", language: "Inglés · Fabricante", link: "/hood-extinguishing-system-periodic-maintenance/" },
+  { title: "Folleto técnico DEFENDER", language: "Español · PDF", link: "/defender-cl/DEFENDER_CocinaSistema_ES.pdf" },
+  { title: "Guía de uso del sistema", language: "Español · Guía de Operaciones", link: "/defender-cl/uso/" },
+  { title: "Mantenimiento periódico", language: "Español · Guía de servicio", link: "/defender-cl/mantenimiento/" },
 ];
 ---
 <!doctype html>
@@ -87,7 +87,7 @@ const documents = [
       <h2>Documentación técnica</h2>
       <ul class="resources">
         {documents.map((document) => (
-          <li><a href={manufacturer + document.link}>{document.title} ↗</a><span>{document.language}</span></li>
+          <li><a href={document.link}>{document.title}</a><span>{document.language}</span></li>
         ))}
       </ul>
     </section>
