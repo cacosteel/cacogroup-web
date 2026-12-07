@@ -2,10 +2,41 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/aboutus", "destination": "/about/", "statusCode": 301 },
-    { "source": "/aboutus/", "destination": "/about/", "statusCode": 301 },
-    { "source": "/legal", "destination": "/terms/", "statusCode": 301 },
-    { "source": "/legal/", "destination": "/terms/", "statusCode": 301 },
-    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "statusCode": 301 }
+    {
+      "source": "/aboutus",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/aboutus/",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/legal",
+      "destination": "/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/legal/",
+      "destination": "/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/defender-latam/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
