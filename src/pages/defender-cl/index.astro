@@ -1,0 +1,143 @@
+---
+const manufacturer = "https://www.defender.com.tr";
+const series = [
+  { id: "dc", name: "DC", type: "Mecánico sin cartucho", models: "DC8 · DC12 · DC18", sizes: "9,5 / 15 / 22 L", pressure: "12 bar", agent: "Flame Eraser", detection: "Ampollas térmicas", nozzles: "P1500 A y P1600 F", link: "/tr/dc-serisi-davlumbaz-yangin-sondurme-sistemi" },
+  { id: "dm", name: "DM", type: "Mecánico", models: "DM8 · DM12 · DM18", sizes: "9,5 / 15 / 22,7 L", pressure: "9 bar", agent: "Fire Eraser", detection: "Ampollas térmicas", nozzles: "P1500 A, P1600 F y P1700 R", link: "/dm-series" },
+  { id: "dp", name: "DP", type: "Neumático", models: "DP4 · DP8 · DP16", sizes: "6 / 9,5 / 20 L", pressure: "12 bar", agent: "Fire Eraser", detection: "Tubo detector", nozzles: "P1500 A, P1600 F y P1700 R", link: "/dp-series" },
+];
+const documents = [
+  { title: "Folleto técnico DEFENDER", language: "Inglés · PDF", link: "/Defender_Brochure.pdf" },
+  { title: "Guía de uso del sistema", language: "Inglés · Fabricante", link: "/kitchen-fire-suppression-system-use" },
+  { title: "Mantenimiento periódico", language: "Inglés · Fabricante", link: "/hood-extinguishing-system-periodic-maintenance/" },
+];
+---
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Información técnica en español para equipos de Operaciones sobre los sistemas DEFENDER DC, DM y DP." />
+  <title>DEFENDER Chile | CACO Group</title>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header>
+    <div class="container top">
+      <a class="brand" href="/">CACO GROUP</a>
+      <nav aria-label="Secciones">
+        <a href="#series">Series</a>
+        <a href="#funcionamiento">Funcionamiento</a>
+        <a href="#documentacion">Documentación</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="label">DEFENDER</p>
+          <h1>Supresión de incendios para cocinas industriales</h1>
+          <p>Conoce las series DC, DM y DP, sus componentes y los recursos técnicos para tu equipo de Operaciones.</p>
+          <a class="button" href="#series">Comparar series</a>
+        </div>
+        <figure>
+          <a href={manufacturer + series[0].link}>
+            <img src={manufacturer + "/images/blog/2023/07/dc-serisi.jpg.jpg"} alt="Imagen de la serie DEFENDER DC publicada por el fabricante" />
+          </a>
+          <figcaption>Serie DC · Imagen del fabricante</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container section" id="series">
+      <h2>Series DC, DM y DP</h2>
+      <div class="cards">
+        {series.map((item) => (
+          <article>
+            <h3>Serie {item.name}</h3>
+            <p class="type">{item.type}</p>
+            <p>{item.models}</p>
+            <dl>
+              <dt>Capacidad de los cilindros</dt><dd>{item.sizes}</dd>
+              <dt>Presión nominal</dt><dd>{item.pressure}</dd>
+              <dt>Agente extintor</dt><dd>{item.agent}</dd>
+              <dt>Detección</dt><dd>{item.detection}</dd>
+              <dt>Boquillas</dt><dd>{item.nozzles}</dd>
+            </dl>
+            <a href={manufacturer + item.link}>Consultar serie {item.name} en DEFENDER ↗</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="feature" id="funcionamiento">
+      <div class="container section">
+        <h2>Funcionamiento y pruebas</h2>
+        <ol class="steps">
+          <li><strong>Detección y accionamiento</strong><p>El sistema puede activarse de forma automática mediante su elemento detector o de forma manual desde el dispositivo de accionamiento.</p></li>
+          <li><strong>Descarga del agente</strong><p>El agente químico húmedo pasa del cilindro a la línea de descarga y se distribuye por las boquillas instaladas en las zonas protegidas.</p></li>
+          <li><strong>Integración con la cocina</strong><p>Según la serie y la configuración, el sistema admite accesorios para señalización, corte de gas o control de equipos eléctricos.</p></li>
+        </ol>
+        <a class="button" href={manufacturer + "/test-videos"}>Ver pruebas del fabricante ↗</a>
+      </div>
+    </section>
+
+    <section class="container section" id="documentacion">
+      <h2>Documentación técnica</h2>
+      <ul class="resources">
+        {documents.map((document) => (
+          <li><a href={manufacturer + document.link}>{document.title} ↗</a><span>{document.language}</span></li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <footer><div class="container top"><a href="/">CACO Group</a><a href={manufacturer}>Sitio del fabricante DEFENDER ↗</a></div></footer>
+</body>
+</html>
+
+<style is:global>
+  :root { font-family: system-ui, sans-serif; color: #18222a; background: #fff; --red: #a62424; --ink: #13242d; --line: #d6dddf; }
+  * { box-sizing: border-box; }
+  body, figure, dd { margin: 0; }
+  a { color: #8a2020; text-underline-offset: .23em; }
+  a:focus-visible { outline: 3px solid #b83728; outline-offset: 4px; }
+  .skip { position: absolute; transform: translateY(-150%); background: white; padding: .8rem; z-index: 1; }
+  .skip:focus { transform: none; }
+  .container { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+  .brand { font-weight: 850; letter-spacing: .12em; }
+  .top a { color: inherit; }
+  nav { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; }
+  .hero { color: #fff; background: var(--ink); }
+  .hero-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 6vw, 5rem); align-items: center; padding-block: clamp(3rem, 8vw, 6rem); }
+  .label { color: #ffd0c7; font-size: .85rem; font-weight: 800; letter-spacing: .2em; }
+  h1, h2, h3 { line-height: 1.08; margin: 0; }
+  h1 { font-size: clamp(2.3rem, 5vw, 4.4rem); letter-spacing: -.045em; }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); letter-spacing: -.035em; margin-bottom: 1.7rem; }
+  h3 { font-size: 1.5rem; }
+  p, dd, li { line-height: 1.55; }
+  .hero p:not(.label) { color: #e1eaee; max-width: 42ch; }
+  img { display: block; width: 100%; height: auto; background: white; border-radius: .3rem; }
+  figcaption { margin-top: .55rem; color: #e1eaee; font-size: .85rem; }
+  .button { display: inline-block; padding: .75rem 1.1rem; background: var(--red); color: white; font-weight: 700; border-radius: .25rem; text-decoration: none; }
+  .section { padding-block: clamp(2.5rem, 6vw, 4.75rem); }
+  .cards, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  article { padding: 1.4rem; border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: .25rem; }
+  article a { font-weight: 650; }
+  .type { color: #50616a; margin: .4rem 0; }
+  dl { border-top: 1px solid var(--line); padding-top: 1rem; }
+  dt { color: #4c5f69; font-size: .87rem; }
+  dd { margin-bottom: .65rem; font-weight: 650; }
+  .feature { background: #edf2f4; }
+  .steps { padding-left: 1.5rem; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+  .steps li::marker { color: var(--red); font-weight: 750; }
+  .steps p { margin: .35rem 0; }
+  .resources { padding: 0; list-style: none; }
+  .resources li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-block: .9rem; border-top: 1px solid var(--line); }
+  .resources span { color: #4c5f69; }
+  footer { border-top: 1px solid var(--line); }
+  @media (max-width: 46rem) {
+    .hero-inner, .cards, .steps { grid-template-columns: 1fr; }
+  }
+</style>
